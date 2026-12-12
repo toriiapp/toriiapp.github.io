@@ -38,6 +38,8 @@
     body { font: 400 1rem/1.55 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, sans-serif; color: var(--t1); background: var(--bg); -webkit-font-smoothing: antialiased; }
     main { overflow-x: clip; }
     a { color: inherit; }
+    /* A touch answers in the page's own colours, not with the browser's blue. */
+    a, button, summary { -webkit-tap-highlight-color: transparent; }
     img { display: block; max-width: 100%; height: auto; }
     h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
     :focus-visible { outline: 2px solid rgb(255 255 255 / 0.75); outline-offset: 3px; border-radius: var(--r-btn); }
@@ -46,9 +48,9 @@
     .skip:focus { top: 0.8rem; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 48px; padding: 0 1.4rem; border-radius: var(--r-btn); background: #fff; color: #0c0c0e; font-size: 1.06rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; transition: background 0.18s; }
-    .btn:hover { background: rgb(255 255 255 / 0.84); }
+    .btn:active { background: rgb(255 255 255 / 0.72); }
     .btn.soft { background: var(--s3); color: var(--t1); }
-    .btn.soft:hover { background: #35353b; }
+    .btn.soft:active { background: #3d3d44; }
     .btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
 
     .bar { position: fixed; inset: 0 0 auto; z-index: 20; }
@@ -60,27 +62,33 @@
     .places { position: relative; display: flex; gap: 0.1rem; margin-inline: auto; overflow-x: auto; scrollbar-width: none; }
     .places::-webkit-scrollbar { display: none; }
     .places a { position: relative; z-index: 1; flex: none; display: flex; align-items: center; height: 40px; padding: 0 0.9rem; border-radius: var(--r-btn); color: rgb(255 255 255 / 0.72); font-size: 0.95rem; font-weight: 500; text-decoration: none; transition: color 0.18s; }
-    .places a:hover, .places a[aria-current] { color: #fff; }
+    .places a:active, .places a[aria-current] { color: #fff; }
     .places a:focus-visible { outline-offset: -2px; }
     .mark { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: var(--r-btn); background: rgb(255 255 255 / 0.13); opacity: 0; transition: transform 0.4s cubic-bezier(0.3, 0.85, 0.3, 1.08), width 0.4s cubic-bezier(0.3, 0.85, 0.3, 1.08), opacity 0.26s; }
     .mark.on { opacity: 1; }
     .bar .btn { flex: none; min-height: 40px; padding: 0 1rem; font-size: 0.95rem; transition: background 0.26s, color 0.26s; }
     /* While the page's own download buttons are on view, the bar's one is quiet. */
     .bar .btn.quiet { background: rgb(255 255 255 / 0.12); color: var(--t1); }
-    .bar .btn.quiet:hover { background: rgb(255 255 255 / 0.2); }
+    .bar .btn.quiet:active { background: rgb(255 255 255 / 0.26); }
+    @media (hover: hover) {
+      .btn:hover:not(:active) { background: rgb(255 255 255 / 0.84); }
+      .btn.soft:hover:not(:active) { background: #35353b; }
+      .bar .btn.quiet:hover:not(:active) { background: rgb(255 255 255 / 0.2); }
+      .places a:hover { color: #fff; }
+    }
 
     /* The gate: the app's own mark, as wide as the page; its posts fade out on the way down. The page opens with one
        (the app stands inside it) and ends with another (a column for each system). Every measure runs in a line from
-       the phone to the wide screen, with no jump: the gate keeps its proportions at any width. */
-    .gate { --post: min(5vw + 2px, 5.2rem); --in: calc(12.5% - 1.35rem); --beam: min(6.6vw + 0.9rem, 7.6rem); position: relative; isolation: isolate; max-width: 110rem; margin-inline: auto; }
+       the phone to the wide screen, with no jump. A narrow gate has thicker pieces for its width, or it looks like wire. */
+    .gate { --post: max(min(5vw + 2px, 5.2rem), min(8.2vw, 2.1rem)); --in: calc(12.5% - 1.35rem); --beam: max(min(6.6vw + 0.9rem, 7.6rem), min(15.5vw, 4rem)); position: relative; isolation: isolate; max-width: 110rem; margin-inline: auto; }
     .beam { display: block; position: relative; z-index: 2; width: 100%; height: var(--beam); fill: var(--t1); }
-    .nuki { position: relative; z-index: 2; height: min(2.4vw + 0.45rem, 2.9rem); margin-inline: calc(6.6% - 1rem); background: var(--t1); }
+    .nuki { position: relative; z-index: 2; height: max(min(2.4vw + 0.45rem, 2.9rem), min(6vw, 1.55rem)); margin-inline: calc(6.6% - 1rem); background: var(--t1); }
     .posts { position: absolute; z-index: 1; inset: calc(var(--beam) * 0.66) var(--in) 0; display: flex; justify-content: space-between; pointer-events: none; }
     .posts i { width: var(--post); background: linear-gradient(to bottom, var(--t1) 0, var(--t1) var(--lit), rgb(242 240 236 / 0.28) 62%, transparent 96%); }
     .plate { padding: min(1.9vw + 0.9rem, 2.6rem) calc(var(--in) + var(--post) + 0.6rem) min(1.9vw + 1rem, 2.8rem); text-align: center; }
     .open { --lit: 26%; padding-top: 5.2rem; }
     .open .posts { top: calc(5.2rem + var(--beam) * 0.66); }
-    h1 { font-size: min(3.9vw + 1.25rem, 5.3rem); line-height: 0.98; }
+    h1 { font-size: min(7.8vw, 3.9vw + 1.25rem, 5.3rem); line-height: 0.98; }
     .under { position: relative; z-index: 3; margin-inline: calc(var(--in) + var(--post)); padding: min(1vw + 1.3rem, 2.2rem) min(1vw + 0.3rem, 1rem) 0; text-align: center; }
     .lead { max-width: 33rem; margin-inline: auto; font-size: 1.12rem; color: rgb(255 255 255 / 0.86); text-wrap: pretty; }
     .cta { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
@@ -98,7 +106,6 @@
 
     .phone { border-radius: clamp(1.1rem, 2.4vw, 2rem); overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 0 0 6px #101012, 0 0 0 7px rgb(255 255 255 / 0.12), 0 40px 80px -20px #000; }
     .phone img { width: 100%; }
-    .alone { display: none; width: min(17rem, 72%); margin: 2.4rem auto 0; }
     .pair { display: flex; justify-content: center; align-items: flex-end; margin-top: 3.4rem; }
     .pair > img { width: 78%; border-radius: var(--r-lg); box-shadow: var(--hair); }
     .pair .phone { flex: none; width: 20%; margin: 0 0 -2.5rem -9%; }
@@ -170,14 +177,15 @@
       /* Once the page moves, the name leaves its room to the places. */
       .name { max-width: 5rem; overflow: hidden; transition: max-width 0.4s, margin 0.4s, opacity 0.2s; }
       .bar.on .name { max-width: 0; margin-right: -0.6rem; opacity: 0; visibility: hidden; }
-      /* The posts are gone before the picture, which takes the whole width. */
-      .open .posts i { background: linear-gradient(to bottom, var(--t1) 0, var(--t1) var(--lit), rgb(242 240 236 / 0.3) 52%, transparent 70%); }
-      .lead { font-size: 1.02rem; }
+      /* A low, wide gate, as the mark: its posts end just under the crossbar, beside the first line. */
+      .open { --lit: calc(23vw + 4.1rem); }
+      .out { --lit: calc(10vw + 4.6rem); }
+      .posts i { background: linear-gradient(to bottom, var(--t1) 0, var(--t1) var(--lit), transparent calc(var(--lit) + 5.2rem)); }
+      .lead { font-size: 1.02rem; text-wrap: balance; }
+      .cta { width: min(100% + 1.3 * var(--post), 22rem); margin-left: 50%; translate: -50%; }
       .cta .btn { width: 100%; padding: 0 0.6rem; }
       .view { margin: 2rem calc(-1 * (12.5vw - 1.35rem + var(--post)) + 0.4rem) 0; }
       .view img, .shot, .pair > img, .pics { border-radius: var(--r-sm); }
-      .shot { display: none; }
-      .alone { display: block; }
       .pair > img { width: 100%; }
       .pair .phone { width: 34%; margin: 0 -1% -2.5rem -34%; }
       .tv { width: 100%; }
@@ -228,8 +236,6 @@
       <h2>Toda la info en un solo lugar</h2>
       <p class="line">Sinopsis, episodios, reparto, tráiler y reseñas.</p>
       <img class="shot grows" src="img/ficha.webp" srcset="img/ficha-1280.webp 1280w, img/ficha.webp 2560w" sizes="(max-width: 75rem) 96vw, 72rem" alt="La ficha de un anime" width="1600" height="1000" loading="lazy" />
-      <!-- On a phone, the same page as the phone's app shows it: whole, and its words readable. -->
-      <div class="phone alone grows"><img src="img/cel-ficha.webp" alt="La ficha de un anime en el celular" width="786" height="1704" loading="lazy" /></div>
     </section>
 
     <section class="big wrap" id="celular">
